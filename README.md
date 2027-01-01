@@ -21,4 +21,4 @@ msbuild QLNS/QLNS.sln /t:Build
 
 ## Validation (2027-01-01)
 
-Inspected form classes, project references and database-script location. MSBuild 17.14 attempted the solution build but returned `MSB3644`: .NET Framework 4.7.2 reference assemblies were missing. No desktop, database or spreadsheet runtime tests were performed.
+Inspected form classes, project references and database-script location. The first MSBuild attempt returned `MSB3644`. After supplying the signed Microsoft .NET Framework 4.7.2 reference assemblies, NuGet restore succeeded; the build then stopped at `MSB3091` because the Windows SDK's `AxImp.exe` for ActiveX/COM interop was unavailable. No desktop, database or spreadsheet runtime tests were performed.
